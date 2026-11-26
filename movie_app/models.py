@@ -6,6 +6,14 @@ from django.core.validators import MaxValueValidator, MinValueValidator
 
 
 # Create your models here.
+class DressingRoom(models.Model):
+    floor = models.IntegerField()
+    number = models.IntegerField()
+
+    def __str__(self):
+        return f'Этаж: {self.floor}, Номер: {self.number}'
+
+    
 class Director(models.Model):
     first_name= models.CharField(max_length=100,null=False)
     last_name= models.CharField(max_length=100,null=False)
@@ -25,6 +33,7 @@ class Actor(models.Model):
     first_name= models.CharField(max_length=100,null=False)
     last_name= models.CharField(max_length=100,null=False)   
     gender = models.CharField(max_length=1, choices=GENDER_CHOICES, default=MALE)
+    dressing = models.OneToOneField(DressingRoom, on_delete=models.SET_NULL, null=True, blank= True)
     
     def __str__(self):
         if self.gender == 'M':

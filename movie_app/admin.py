@@ -1,6 +1,6 @@
 from django.contrib import admin, messages
 from django.db.models import QuerySet
-from movie_app.models import Movie,Director,Actor
+from movie_app.models import Movie,Director,Actor,DressingRoom
 
 # Register your models here.
 @admin.register(Director)
@@ -10,6 +10,11 @@ class DirectorAdmin(admin.ModelAdmin):
 @admin.register(Actor)
 class ActorAdmin(admin.ModelAdmin):
     list_display = ('first_name','last_name','gender')
+
+@admin.register(DressingRoom)
+class DressingRoomAdmin(admin.ModelAdmin):
+    list_display = ('floor','number','actor')
+
 
 class RatingFilter(admin.SimpleListFilter):
     title = 'Фильтр по рейтингу'
